@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B &amp; D Espresso — Making Magic Happen Since 1993 | Ketchikan, AK</title>
+  <meta name="description" content="Ketchikan's favorite roadside drive-thru & walk-up espresso stand since 1993. Great Prices • Great Service. 2493 Marine Works Way, Ketchikan, AK." />
+
+  <!-- Google Fonts: Fraunces (Editorial Display Serif), Outfit (Clean Geometric Sans), Oswald (Signboard Condensed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Outfit', 'system-ui', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              bg: '#F7F3EB',
+              surface: '#EFE7DA',
+              border: '#DFD4C2',
+            },
+            dawn: {
+              bg: '#100E0D',
+              surface: '#1B1715',
+              border: '#2E2723',
+            },
+            neon: {
+              crimson: '#C8232C',
+              bright: '#FF3B45',
+            },
+            caramel: {
+              light: '#A8531E',
+              dark: '#D97736',
+            },
+            evergreen: {
+              light: '#1B5E3A',
+              dark: '#2E8B57',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- GSAP & ScrollTrigger for Choreographed Motion -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-primary: #F7F3EB;
+      --bg-surface: #EFE7DA;
+      --text-primary: #161616;
+      --text-muted: #524A42;
+      --accent-crimson: #C8232C;
+      --accent-caramel: #A8531E;
+      --accent-evergreen: #1B5E3A;
+      --border-subtle: rgba(22, 22, 22, 0.12);
+    }
+
+    html.dark {
+      --bg-primary: #100E0D;
+      --bg-surface: #1B1715;
+      --text-primary: #F5EFE6;
+      --text-muted: #B6ACA0;
+      --accent-crimson: #FF3B45;
+      --accent-caramel: #D97736;
+      --accent-evergreen: #2E8B57;
+      --border-subtle: rgba(245, 239, 230, 0.12);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Tactile Paper / Wet Ketchikan Asphalt Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Authentic Red Neon OPEN Tube Glow & Subtle Hum */
+    @keyframes neonPulse {
+      0%, 100% {
+        text-shadow: 0 0 6px rgba(255, 59, 69, 0.8), 0 0 18px rgba(255, 59, 69, 0.55), 0 0 32px rgba(200, 35, 44, 0.45);
+        box-shadow: 0 0 14px rgba(255, 59, 69, 0.35), inset 0 0 10px rgba(255, 59, 69, 0.25);
+      }
+      48% {
+        text-shadow: 0 0 8px rgba(255, 59, 69, 0.95), 0 0 22px rgba(255, 59, 69, 0.7), 0 0 38px rgba(200, 35, 44, 0.6);
+        box-shadow: 0 0 18px rgba(255, 59, 69, 0.45), inset 0 0 12px rgba(255, 59, 69, 0.3);
+      }
+      50% {
+        text-shadow: 0 0 3px rgba(255, 59, 69, 0.5), 0 0 10px rgba(255, 59, 69, 0.3);
+        box-shadow: 0 0 8px rgba(255, 59, 69, 0.2);
+      }
+      52% {
+        text-shadow: 0 0 8px rgba(255, 59, 69, 0.95), 0 0 22px rgba(255, 59, 69, 0.7);
+      }
+    }
+
+    .neon-open-badge {
+      animation: neonPulse 4.5s infinite ease-in-out;
+    }
+
+    /* Magic UI Animated Border Beam */
+    @keyframes borderBeamSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .border-beam-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      padding: 2px;
+    }
+
+    .border-beam-card::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 0deg, transparent 0%, transparent 65%, var(--accent-crimson) 80%, var(--accent-caramel) 92%, transparent 100%);
+      animation: borderBeamSpin 5s linear infinite;
+      z-index: 0;
+    }
+
+    .border-beam-inner {
+      position: relative;
+      z-index: 1;
+      border-radius: calc(1.5rem - 2px);
+      background-color: var(--bg-surface);
+      height: 100%;
+      width: 100%;
+    }
+
+    /* Velocity-Style Dual Marquee */
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    .animate-marquee-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 34s linear infinite;
+    }
+
+    .animate-marquee-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 38s linear infinite;
+    }
+
+    .marquee-wrapper:hover .animate-marquee-left,
+    .marquee-wrapper:hover .animate-marquee-right {
+      animation-play-state: paused;
+    }
+
+    /* Aceternity-Inspired 3D Perspective Tilt Card */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 10;
+    }
+
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* Checkered Counter Accent Pattern (Inspired by B&D Countertop) */
+    .checkered-strip {
+      background-image:
+        linear-gradient(45deg, #161616 25%, transparent 25%),
+        linear-gradient(-45deg, #161616 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #161616 75%),
+        linear-gradient(-45deg, transparent 75%, #161616 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    /* Magnetic Button Liquid Fill */
+    .btn-magnetic {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .btn-magnetic::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent-caramel);
+      transform: translateY(102%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+    .btn-magnetic:hover::before {
+      transform: translateY(0%);
+    }
+    .btn-magnetic > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Interactive Cursor Spotlight Aura */
+    .cursor-aura {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(200, 35, 44, 0.08) 0%, rgba(168, 83, 30, 0.04) 40%, transparent 70%);
+      transition: opacity 0.3s ease;
+    }
+    html.dark .cursor-aura {
+      background: radial-gradient(circle, rgba(255, 59, 69, 0.14) 0%, rgba(217, 119, 54, 0.07) 40%, transparent 70%);
+    }
+
+    /* Animated Shimmer Sweep on Badges & Cards */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .shimmer-badge {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-badge::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: shimmerSweep 3.8s infinite ease-in-out;
+    }
+
+    /* Floating Gentle Bob for Polaroid */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-8px) rotate(-4deg); }
+    }
+    .float-polaroid {
+      animation: gentleFloat 5.5s ease-in-out infinite;
+    }
+    .float-polaroid:hover {
+      animation-play-state: paused;
+    }
+
+    /* Punch Stamp Pop Animation */
+    @keyframes stampPop {
+      0% { transform: scale(1.7) rotate(-16deg); opacity: 0; }
+      70% { transform: scale(0.92) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .punch-stamped {
+      animation: stampPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Bespoke Header Diamond Signboard & Nav Underline */
+    .diamond-sign-emblem {
+      box-shadow: 0 6px 20px -4px rgba(22, 22, 22, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+    html.dark .diamond-sign-emblem {
+      box-shadow: 0 6px 24px -4px rgba(255, 59, 69, 0.28), inset 0 0 0 1px rgba(245, 239, 230, 0.15);
+    }
+    .nav-link-pill {
+      position: relative;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+    .nav-link-pill::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: var(--accent-crimson);
+      transform: translateX(-50%);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link-pill:hover::after {
+      width: 55%;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-caramel); border-radius: 9999px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee-left, .animate-marquee-right, .border-beam-card::before, .neon-open-badge, .float-polaroid, .shimmer-badge::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C8232C] selection:text-white">
+  <!-- Tactile Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Interactive Cursor Spotlight Aura -->
+  <div id="cursorAura" class="cursor-aura hidden md:block" aria-hidden="true"></div>
+
+  <!-- Ambient Steam / Ketchikan Morning Mist Canvas -->
+  <canvas id="steamCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+  <!-- BESPOKE ARCHITECTURAL DIAMOND SIGNBOARD HEADER -->
+  <header class="sticky top-0 z-50 transition-all duration-300">
+    <!-- Top Micro-Utility Ribbon: Ketchikan Local Time, Phone & Heritage -->
+    <div class="border-b text-[11px] font-medium tracking-wide transition-colors duration-300" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5 truncate">
+          <span class="inline-block w-1.5 h-1.5 rounded-full" style="background-color: var(--accent-evergreen);"></span>
+          <span class="font-display uppercase tracking-[0.18em] font-semibold opacity-80">Ketchikan, AK • 2493 Marine Works Way</span>
+          <span class="hidden md:inline opacity-40">|</span>
+          <span id="ketchikanClockText" class="hidden md:inline font-mono text-[11px] opacity-80">AKST --:--</span>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <span class="hidden sm:inline font-bold" style="color: var(--accent-caramel);">Great Prices • Great Service</span>
+          <a href="tel:9072479040" class="inline-flex items-center gap-1 font-bold hover:underline" style="color: var(--accent-crimson);">
+            <i data-lucide="phone" class="w-3 h-3"></i>
+            <span>(907) 247-9040</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Glassmorphic Signboard Bar -->
+    <div class="backdrop-blur-xl border-b shadow-sm" style="background-color: color-mix(in srgb, var(--bg-primary) 86%, transparent); border-color: var(--border-subtle);">
+      <!-- Top Scroll Progress Neon Line -->
+      <div id="scrollProgressBar" class="h-[3px] w-full origin-left scale-x-0 transition-transform duration-75" style="background: linear-gradient(90deg, var(--accent-caramel), var(--accent-crimson), var(--accent-evergreen));"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-22 flex items-center justify-between gap-3">
+        
+        <!-- Signature Rooftop Diamond Signboard Emblem -->
+        <a href="#top" class="flex items-center gap-3.5 sm:gap-4 group focus:outline-none py-1">
+          <div class="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0">
+            <!-- Outer Offset Frame -->
+            <div class="absolute w-10 h-10 sm:w-11 sm:h-11 rotate-45 border border-dashed opacity-45 group-hover:rotate-90 transition-transform duration-700" style="border-color: var(--accent-crimson);"></div>
+            <!-- Main Diamond Plaque -->
+            <div class="diamond-sign-emblem relative w-10 h-10 sm:w-11 sm:h-11 bg-[#F7F3EB] dark:bg-[#1B1715] border-2 border-[#161616] dark:border-[#F5EFE6] rotate-45 transition-transform duration-500 group-hover:scale-105 flex items-center justify-center">
+              <div class="-rotate-45 flex flex-col items-center leading-none">
+                <span class="font-serif font-extrabold text-sm sm:text-base tracking-tighter text-[#161616] dark:text-[#F5EFE6]">B&amp;D</span>
+                <span class="text-[7px] font-display uppercase tracking-widest mt-0.5" style="color: var(--accent-crimson);">1993</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <span class="font-serif font-extrabold text-lg sm:text-2xl tracking-tight">B &amp; D Espresso</span>
+              <span class="hidden xl:inline-block px-2 py-0.5 rounded-md text-[10px] font-display uppercase tracking-widest text-white" style="background-color: var(--accent-evergreen);">Est. 1993</span>
+            </div>
+            <span class="block font-display text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold mt-0.5" style="color: var(--accent-caramel);">
+              “Making Magic Happen”
+            </span>
+          </div>
+        </a>
+
+        <!-- Elevated Pill-Track Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-2xl border shadow-inner" style="background-color: var(--bg-surface); border-color: var(--border-subtle);" aria-label="Primary Navigation">
+          <a href="#window-menu" class="nav-link-pill px-4 py-2 rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/5">Window Menu</a>
+          <a href="#baked-goodies" class="nav-link-pill px-4 py-2 rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/5">Homemade Goodies</a>
+          <a href="#shack-story" class="nav-link-pill px-4 py-2 rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/5">Punch Card &amp; Shack</a>
+          <a href="#find-us" class="nav-link-pill px-4 py-2 rounded-xl text-sm font-semibold hover:bg-black/5 dark:hover:bg-white/5">2493 Drive-Thru</a>
+        </nav>
+
+        <!-- Right Controls: Live Neon Status + Theme Toggle + Window Note + Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Live Neon Status Pill -->
+          <div id="liveStatusPill" class="neon-open-badge flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full border border-[#FF3B45]/60 bg-[#161616] text-[#F5EFE6] text-[11px] sm:text-xs font-display tracking-wider uppercase shadow-md">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-[#FF3B45] animate-ping"></span>
+            <span id="statusText" class="text-[#FF3B45] font-bold">OPEN • DRIVE-THRU</span>
+          </div>
+
+          <!-- Dual-Theme Switcher -->
+          <button
+            id="themeToggle"
+            aria-label="Toggle Ketchikan Morning Cream and 5AM Dawn Dark Mode"
+            class="p-2.5 rounded-xl border transition-all duration-300 hover:scale-105 active:scale-95 shadow-xs"
+            style="background-color: var(--bg-surface); border-color: var(--border-subtle);"
+            title="Switch Morning Cream / 5:00 AM Dawn Neon Theme"
+          >
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-300"></i>
+          </button>
+
+          <!-- Drive-Thru Window Note Button -->
+          <button
+            id="openOrderDrawerBtn"
+            class="shimmer-badge relative px-3.5 py-2.5 rounded-xl text-white font-bold text-xs flex items-center gap-1.5 shadow-lg transition-transform hover:scale-105 active:scale-95"
+            style="background-color: var(--accent-crimson);"
+            aria-label="View Drive-Thru Order Note"
+          >
+            <i data-lucide="cup-soda" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Window Note</span>
+            <span id="orderBadgeCount" class="px-1.5 py-0.2 rounded-full bg-black/35 text-[11px] font-extrabold">0</span>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button
+            id="mobileMenuBtn"
+            class="lg:hidden p-2.5 rounded-xl border transition-transform active:scale-95"
+            style="background-color: var(--bg-surface); border-color: var(--border-subtle);"
+            aria-label="Toggle Mobile Menu"
+            aria-expanded="false"
+          >
+            <i data-lucide="menu" id="mobileMenuIconOpen" class="w-4 h-4 block"></i>
+            <i data-lucide="x" id="mobileMenuIconClose" class="w-4 h-4 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Navigation Drawer -->
+    <div id="mobileNavPanel" class="lg:hidden hidden border-b backdrop-blur-xl shadow-2xl" style="background-color: color-mix(in srgb, var(--bg-primary) 96%, transparent); border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 gap-2.5 text-sm font-bold">
+        <a href="#window-menu" class="mobile-nav-link p-3 rounded-xl border flex items-center gap-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <i data-lucide="coffee" class="w-4 h-4" style="color: var(--accent-crimson);"></i>
+          <span>Window Menu</span>
+        </a>
+        <a href="#baked-goodies" class="mobile-nav-link p-3 rounded-xl border flex items-center gap-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <i data-lucide="cookie" class="w-4 h-4" style="color: var(--accent-caramel);"></i>
+          <span>Baked Goodies</span>
+        </a>
+        <a href="#shack-story" class="mobile-nav-link p-3 rounded-xl border flex items-center gap-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <i data-lucide="award" class="w-4 h-4" style="color: var(--accent-evergreen);"></i>
+          <span>Punch Card</span>
+        </a>
+        <a href="#find-us" class="mobile-nav-link p-3 rounded-xl border flex items-center gap-2" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <i data-lucide="map-pin" class="w-4 h-4" style="color: var(--accent-crimson);"></i>
+          <span>2493 Drive-Thru</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- SECTION 1: ASYMMETRICAL EDITORIAL SPLIT HERO (62% / 38% WIREFRAME INVERSION) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-16 lg:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left 7 Columns (Editorial Typography, Heritage & Magnetic CTAs) -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Heritage Ribbon Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full border text-xs font-semibold tracking-wide hero-reveal" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <span class="px-2 py-0.5 rounded-full text-white font-display uppercase tracking-widest text-[10px]" style="background-color: var(--accent-evergreen);">Est. 1993</span>
+            <span>4.9 ★ Rated by 80+ Ketchikan Locals</span>
+            <span class="opacity-40">•</span>
+            <span class="font-bold" style="color: var(--accent-caramel);">Great Prices • Great Service</span>
+          </div>
+
+          <!-- Split-Text Display Headline -->
+          <h1 class="font-serif font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.03] hero-reveal">
+            Making Magic Happen at <span class="italic font-bold" style="color: var(--accent-crimson);">5:00 AM</span> in Ketchikan.
+          </h1>
+
+          <p class="text-base sm:text-lg max-w-2xl leading-relaxed opacity-90 hero-reveal">
+            Pull right up to our iconic white clapboard drive-thru shack at <strong>2493 Marine Works Way</strong>. Serving handcrafted espresso, festive seasonal specials with <strong>eggnog in any drink</strong>, and homemade baked goodies from scratch.
+          </p>
+
+          <!-- Authentic Service Highlights Bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1 hero-reveal">
+            <div class="p-3.5 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+              <div class="text-[11px] uppercase tracking-wider opacity-70 font-display">Weekdays</div>
+              <div class="font-bold text-sm sm:text-base mt-0.5">5:00 AM – 6:00 PM</div>
+            </div>
+            <div class="p-3.5 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+              <div class="text-[11px] uppercase tracking-wider opacity-70 font-display">Sat &amp; Sun</div>
+              <div class="font-bold text-sm sm:text-base mt-0.5">6:00 AM – 6:00 PM</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+              <div class="text-[11px] uppercase tracking-wider opacity-70 font-display">Service Style</div>
+              <div class="font-bold text-sm sm:text-base mt-0.5">Drive-Thru &amp; Walk-Up</div>
+            </div>
+          </div>
+
+          <!-- Magnetic Drive-Thru CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 hero-reveal">
+            <a
+              href="#window-menu"
+              class="magnetic-target btn-magnetic px-7 py-4 rounded-2xl text-white font-bold text-sm sm:text-base shadow-xl inline-flex items-center gap-2.5"
+              style="background-color: var(--accent-crimson);"
+            >
+              <span>Explore the Window Menu</span>
+              <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+            </a>
+
+            <a
+              href="https://maps.app.goo.gl/TFE4djG2dir6pAUq5"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="magnetic-target px-6 py-4 rounded-2xl border-2 font-bold text-sm sm:text-base inline-flex items-center gap-2.5 transition-all hover:scale-[1.02]"
+              style="border-color: var(--text-primary);"
+            >
+              <i data-lucide="map-pin" class="w-4 h-4" style="color: var(--accent-crimson);"></i>
+              <span>Directions to 2493</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns (Layered Archival Framing of Real B&D Storefront Photos) -->
+        <div class="lg:col-span-5 relative hero-reveal">
+          <!-- Primary 3D Tilt Photo Card: The Iconic B & D Storefront & Diamond Sign -->
+          <div class="tilt-card relative rounded-tl-[3rem] rounded-br-[3rem] rounded-tr-2xl rounded-bl-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-[#26201D] bg-[#1B1715]">
+            <div class="tilt-glare"></div>
+            <img
+              src="Screenshot 2026-12-10 222145.jpg"
+              alt="B & D Espresso Ketchikan storefront featuring the diamond Making Magic Happen Est. 1993 rooftop sign, neon OPEN door, and Great Prices Great Service plaques"
+              class="w-full h-[430px] sm:h-[490px] object-cover object-center"
+            />
+            <!-- Bottom Caption Strip -->
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/90 via-black/60 to-transparent text-white flex items-end justify-between">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded bg-[#C8232C] text-[10px] font-display uppercase tracking-widest mb-1">Since 1993</span>
+                <p class="font-serif font-bold text-base">“Making Magic Happen”</p>
+                <p class="text-xs text-white/80">Great Prices • Great Service</p>
+              </div>
+              <a href="tel:9072479040" class="px-3 py-2 rounded-xl bg-white/15 backdrop-blur-md hover:bg-white/25 text-xs font-bold flex items-center gap-1.5 transition">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                <span>(907) 247-9040</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Floating Secondary Polaroid: Walk-Up Window with Syrups & Pumpkins -->
+          <div class="float-polaroid hidden sm:block absolute -bottom-7 -left-8 w-44 rounded-2xl overflow-hidden shadow-2xl border-4 border-white dark:border-[#26201D] -rotate-6 hover:rotate-0 transition-transform duration-300 bg-[#1B1715]">
+            <img
+              src="Screenshot 2026-12-10 222436.jpg"
+              alt="Inside the B & D Espresso walk-up window with Torani syrups, espresso machine, and seasonal garland"
+              class="w-full h-36 object-cover"
+              loading="lazy"
+            />
+            <div class="px-2.5 py-1.5 text-[11px] font-bold text-center bg-[#F7F3EB] text-[#161616]">
+              Walk-Up &amp; Drive-Thru Window
+            </div>
+          </div>
+
+          <!-- Floating Badge: Eggnog Callout -->
+          <div class="shimmer-badge absolute -top-4 -right-2 sm:-right-5 rotate-6 px-4 py-2.5 rounded-2xl shadow-xl text-white font-display tracking-wide text-sm uppercase border-2 border-white/30" style="background-color: var(--accent-evergreen);">
+            ★ Try Eggnog in ANY Drink!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VELOCITY-STYLE SIGNBOARD MARQUEE -->
+    <div class="marquee-wrapper border-y py-3.5 overflow-hidden select-none" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+      <div class="animate-marquee-left items-center gap-8 font-display uppercase tracking-[0.18em] text-sm sm:text-base font-bold">
+        <span>★ B &amp; D ESPRESSO • EST. 1993</span>
+        <span style="color: var(--accent-crimson);">● GREAT PRICES • GREAT SERVICE</span>
+        <span>★ TRY EGGNOG IN ANY DRINK!</span>
+        <span style="color: var(--accent-evergreen);">● HOMEMADE PUMPKIN WHOOPIE PIES</span>
+        <span>★ OPEN 5:00 AM MON–FRI • 6:00 AM WEEKENDS</span>
+        <span style="color: var(--accent-caramel);">● 2493 MARINE WORKS WAY, KETCHIKAN AK</span>
+        <!-- Seamless Duplicate -->
+        <span>★ B &amp; D ESPRESSO • EST. 1993</span>
+        <span style="color: var(--accent-crimson);">● GREAT PRICES • GREAT SERVICE</span>
+        <span>★ TRY EGGNOG IN ANY DRINK!</span>
+        <span style="color: var(--accent-evergreen);">● HOMEMADE PUMPKIN WHOOPIE PIES</span>
+        <span>★ OPEN 5:00 AM MON–FRI • 6:00 AM WEEKENDS</span>
+        <span style="color: var(--accent-caramel);">● 2493 MARINE WORKS WAY, KETCHIKAN AK</span>
+      </div>
+    </div>
+
+    <!-- SECTION 2: INTERACTIVE "THROUGH THE SLIDING WINDOW" MENU & CUSTOMIZER -->
+    <section id="window-menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Left 5 Columns: Real Handwritten Specials Board + Magic UI Border Beam Spotlight -->
+        <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28 reveal-up">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-crimson);">Straight From Our Window Board</span>
+            <h2 class="font-serif font-extrabold text-4xl sm:text-5xl mt-2 leading-tight">
+              The Sliding Window Menu
+            </h2>
+            <p class="mt-3 text-sm sm:text-base opacity-85 leading-relaxed">
+              Every drink on our famous handwritten board is crafted to order. Toggle <strong>Eggnog in ANY Drink</strong> below or tap any item to build your Drive-Thru Window Note.
+            </p>
+          </div>
+
+          <!-- Magic UI Border Beam Highlight Card -->
+          <div class="border-beam-card shadow-xl">
+            <div class="border-beam-inner p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider text-white" style="background-color: var(--accent-crimson);">
+                    House Customization
+                  </span>
+                  <h3 class="font-serif font-bold text-xl mt-1.5">Try Eggnog in ANY Drink!</h3>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="eggnogGlobalToggle" class="sr-only peer" />
+                  <div class="w-14 h-8 bg-black/20 dark:bg-white/15 rounded-full peer peer-checked:bg-[#1B5E3A] transition-colors after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-6 shadow-inner"></div>
+                </label>
+              </div>
+              <p class="text-xs sm:text-sm opacity-80">
+                Flip this switch to preview adding rich festive eggnog to any latte, mocha, chai, or frappe on the menu.
+              </p>
+
+              <!-- Drink Prep Style & Size Selector -->
+              <div class="pt-3 border-t space-y-3 text-xs" style="border-color: var(--border-subtle);">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold uppercase tracking-wider opacity-75">1. Cup Size:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button data-size="12oz" class="size-pill px-3 py-1 rounded-lg font-bold border transition-all opacity-75 hover:opacity-100" style="border-color: var(--border-subtle);">12oz</button>
+                    <button data-size="16oz" class="size-pill px-3 py-1 rounded-lg font-bold border transition-all bg-[#C8232C] text-white border-transparent">16oz</button>
+                    <button data-size="20oz" class="size-pill px-3 py-1 rounded-lg font-bold border transition-all opacity-75 hover:opacity-100" style="border-color: var(--border-subtle);">20oz</button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold uppercase tracking-wider opacity-75">2. Window Prep Style:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button data-prep="Hot" class="prep-pill px-3 py-1.5 rounded-lg font-bold border transition-all bg-[#161616] text-white dark:bg-[#F5EFE6] dark:text-[#161616]">Hot</button>
+                    <button data-prep="Iced" class="prep-pill px-3 py-1.5 rounded-lg font-bold border transition-all opacity-75 hover:opacity-100" style="border-color: var(--border-subtle);">Iced</button>
+                    <button data-prep="Blended" class="prep-pill px-3 py-1.5 rounded-lg font-bold border transition-all opacity-75 hover:opacity-100" style="border-color: var(--border-subtle);">Blended</button>
+                    <button data-prep="Extra Whip & Drizzle" class="prep-pill px-3 py-1.5 rounded-lg font-bold border transition-all opacity-75 hover:opacity-100" style="border-color: var(--border-subtle);">+ Whip &amp; Drizzle</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Photo of the Happy Holidays Specials Board -->
+          <div class="tilt-card relative rounded-3xl overflow-hidden shadow-xl border-2" style="border-color: var(--border-subtle);">
+            <div class="tilt-glare"></div>
+            <img
+              src="Screenshot 2026-12-10 222249.jpg"
+              alt="B & D Espresso Happy Holidays Specials menu featuring Candy Cane Mocha, Snickerdoodle, Peppermint Patty, Eggnog Frappe, Spiced Apple Chai, Gingerbread Chai, Pumpkin Pie Chai, Pumpkin Spice Latte, Cranberry Orange Crush, Kissed Under the Mistletoe, Fog Nog, and Ferrero Rocher"
+              class="w-full h-80 object-cover object-top"
+              loading="lazy"
+            />
+            <div class="p-3.5 text-xs flex items-center justify-between" style="background-color: var(--bg-surface);">
+              <span class="font-bold">Official B &amp; D Specials Menu Board</span>
+              <span class="opacity-70">Ask about homemade baked goodies!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Columns: Interactive Category Tabs & Tactile Menu Rows -->
+        <div class="lg:col-span-7 space-y-6 reveal-up">
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <button data-cat="all" class="menu-tab active-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-[#C8232C] text-white shadow">
+              All Window Specials (16)
+            </button>
+            <button data-cat="espresso" class="menu-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all opacity-80 hover:opacity-100">
+              Mochas &amp; Lattes
+            </button>
+            <button data-cat="chai-frappe" class="menu-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all opacity-80 hover:opacity-100">
+              Chai, Frappes &amp; Crush
+            </button>
+            <button data-cat="bakery" class="menu-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all opacity-80 hover:opacity-100">
+              Homemade Goodies
+            </button>
+          </div>
+
+          <!-- Dynamic Menu List -->
+          <div id="menuItemsContainer" class="space-y-3">
+            <!-- Populated cleanly via JS with verified menu items -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BENTO-ASYMMETRIC "HOMEMADE BAKED GOODIES" SHOWCASE -->
+    <section id="baked-goodies" class="py-20 lg:py-28 border-y" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-up">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-caramel);">Baked From Scratch &amp; Window Treats</span>
+            <h2 class="font-serif font-extrabold text-4xl sm:text-5xl mt-2 leading-tight">
+              “Ask About Our Homemade Baked Goodies!”
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base max-w-md opacity-85">
+            Real photos straight from our Ketchikan counter—pair your morning espresso with our thick cream-filled whoopie pies, frosted gingerbread cookies, or $1.50 chocolate-covered coffee beans.
+          </p>
+        </div>
+
+        <!-- Asymmetrical Bento Grid (Using Real Uploaded Bakery & Drink Photos) -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          
+          <!-- Featured Large Card (5 Cols): Homemade Pumpkin Whoopie Pie -->
+          <article class="md:col-span-5 tilt-card relative rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-2xl rounded-bl-2xl overflow-hidden border shadow-xl group reveal-up" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="tilt-glare"></div>
+            <div class="relative h-72 sm:h-80 overflow-hidden">
+              <img
+                src="Screenshot 2026-12-10 222350.jpg"
+                alt="Homemade Pumpkin Whoopie Pie with thick vanilla cream filling from B & D Espresso"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white shadow" style="background-color: var(--accent-caramel);">
+                Ketchikan Favorite
+              </span>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-serif font-extrabold text-2xl">Homemade Pumpkin Whoopie Pie</h3>
+                <button onclick="addCustomItem('Homemade Pumpkin Whoopie Pie', 'Baked Goodie')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white shrink-0 transition-transform active:scale-95" style="background-color: var(--accent-crimson);">
+                  + Add Note
+                </button>
+              </div>
+              <p class="text-sm opacity-80 leading-relaxed">
+                Two soft, warmly spiced pumpkin cake cookies sandwiching a generous layer of fluffy homemade vanilla cream frosting.
+              </p>
+            </div>
+          </article>
+
+          <!-- Middle Column Stack (4 Cols): Frosted Molasses Gingerbread Cookie -->
+          <article class="md:col-span-4 tilt-card relative rounded-3xl overflow-hidden border shadow-xl group flex flex-col justify-between reveal-up" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="tilt-glare"></div>
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="Screenshot 2026-12-10 222359.jpg"
+                alt="Freshly frosted molasses gingerbread cookies at B & D Espresso"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold text-white shadow" style="background-color: var(--accent-evergreen);">
+                Freshly Frosted
+              </span>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-serif font-extrabold text-xl">Frosted Molasses Gingerbread Cookie</h3>
+                <button onclick="addCustomItem('Frosted Molasses Gingerbread Cookie', 'Baked Goodie')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-white shrink-0" style="background-color: var(--accent-crimson);">
+                  + Add
+                </button>
+              </div>
+              <p class="text-sm opacity-80">
+                Chewy sugar-crusted molasses spice cookies hand-slathered with rich vanilla icing.
+              </p>
+            </div>
+          </article>
+
+          <!-- Right Column Card (3 Cols): Berry Streusel Crumb Bar -->
+          <article class="md:col-span-3 tilt-card relative rounded-tr-[2.5rem] rounded-bl-[2.5rem] rounded-tl-2xl rounded-br-2xl overflow-hidden border shadow-xl group flex flex-col justify-between reveal-up" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="tilt-glare"></div>
+            <div class="relative h-64 overflow-hidden">
+              <img
+                src="Screenshot 2026-12-10 222409.jpg"
+                alt="Homemade berry streusel crumb bar drizzled with sweet white icing"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-5 space-y-3">
+              <h3 class="font-serif font-extrabold text-xl">Berry Streusel Crumb Bar</h3>
+              <p class="text-xs sm:text-sm opacity-80">
+                Buttery oat crumble layered over tangy fruit filling with a sweet vanilla drizzle.
+              </p>
+              <button onclick="addCustomItem('Berry Streusel Crumb Bar', 'Baked Goodie')" class="w-full py-2.5 rounded-xl text-xs font-bold text-white" style="background-color: var(--accent-crimson);">
+                + Add to Window Note
+              </button>
+            </div>
+          </article>
+
+          <!-- Bottom Full-Width Strip Card (12 Cols): Iced Mocha, Cranberry Orange Crush & $1.50 Counter Treat -->
+          <article class="md:col-span-12 rounded-3xl border overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 reveal-up" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="lg:col-span-5 grid grid-cols-2 relative h-64 lg:h-auto">
+              <div class="relative overflow-hidden group">
+                <img
+                  src="Screenshot 2026-12-10 222415.jpg"
+                  alt="Iced chocolate drizzled mocha topped with whipped cream and iconic green straw at B & D Espresso"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/75 text-white text-[10px] font-bold uppercase">Whipped Mocha</span>
+              </div>
+              <div class="relative overflow-hidden group border-l border-white/15">
+                <img
+                  src="Screenshot 2026-12-10 222403.jpg"
+                  alt="Cranberry Orange Crush bright crimson iced refresher with green straw at the B & D Espresso drive-thru window"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#C8232C] text-white text-[10px] font-bold uppercase">Cranberry Crush</span>
+              </div>
+              <div class="checkered-strip h-3 w-full absolute bottom-0 inset-x-0 opacity-85"></div>
+            </div>
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="shimmer-badge px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white" style="background-color: var(--accent-evergreen);">
+                  Iconic Green Straw &amp; Window Treats
+                </span>
+                <span class="font-display text-xl font-bold" style="color: var(--accent-crimson);">Counter Treat: $1.50</span>
+              </div>
+              <h3 class="font-serif font-extrabold text-2xl sm:text-3xl">
+                Loaded Whipped Mochas, Cranberry Crush &amp; $1.50 Coffee Beans
+              </h3>
+              <p class="text-sm sm:text-base opacity-85 leading-relaxed">
+                From towering whipped-cream iced mochas and bright crimson <strong>Cranberry Orange Crush</strong> refreshers with our signature green straw to <strong>$1.50 Chocolate-Covered Coffee Beans</strong> right on the sliding window frame, we keep Ketchikan fueled rain or shine.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button onclick="addCustomItem('Chocolate-Covered Coffee Beans ($1.50)', 'Counter Treat')" class="px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider border-2 transition-colors hover:bg-black/5 dark:hover:bg-white/5" style="border-color: var(--text-primary);">
+                  + $1.50 Coffee Beans
+                </button>
+                <button onclick="addCustomItem('Iced Chocolate-Drizzled Whipped Mocha', '16oz Iced')" class="px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white" style="background-color: var(--accent-caramel);">
+                  + Whipped Mocha
+                </button>
+                <button onclick="addCustomItem('Cranberry Orange Crush', '16oz Iced Refresher')" class="px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white" style="background-color: var(--accent-crimson);">
+                  + Cranberry Crush
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE SHACK ATMOSPHERE, INTERACTIVE PUNCH CARD & OFFICIAL MERCH -->
+    <section id="shack-story" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 space-y-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal-up">
+        
+        <!-- Left Photo Collage (6 Cols) -->
+        <div class="lg:col-span-6 grid grid-cols-12 gap-4 items-center">
+          <div class="col-span-7 tilt-card rounded-3xl overflow-hidden shadow-xl border-2" style="border-color: var(--border-subtle);">
+            <div class="tilt-glare"></div>
+            <img
+              src="Screenshot 2026-12-10 222155.jpg"
+              alt="Full exterior view of B & D Espresso at 2493 Marine Works Way in Ketchikan Alaska with pickup truck at the drive-thru window"
+              class="w-full h-80 sm:h-96 object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="col-span-5 space-y-4">
+            <div class="tilt-card rounded-3xl overflow-hidden shadow-xl border-2" style="border-color: var(--border-subtle);">
+              <div class="tilt-glare"></div>
+              <img
+                src="Screenshot 2026-12-10 222319.jpg"
+                alt="B & D Espresso seasonal Thanksgiving hours sign showing Open 7am-2pm and NO Delivery"
+                class="w-full h-44 object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-5 rounded-3xl border text-center space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+              <div class="font-serif font-extrabold text-3xl" style="color: var(--accent-crimson);">2493</div>
+              <div class="text-xs font-bold uppercase tracking-widest opacity-80">Marine Works Way</div>
+              <p class="text-[11px] opacity-70 pt-1">Drive-Thru &amp; Walk-Up Only • No Delivery</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Authentic Story & Payment/Service Details (6 Cols) -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-caramel);">A Ketchikan Landmark Since 1993</span>
+          <h2 class="font-serif font-extrabold text-4xl sm:text-5xl leading-tight">
+            No Pretense. Just Real Alaskan Drive-Thru Magic.
+          </h2>
+          <p class="text-base opacity-90 leading-relaxed">
+            Since 1993, B &amp; D Espresso has been the first stop for early-morning fishermen, commuters, teachers, and locals across Ketchikan. Beneath our diamond <strong>“B &amp; D — Making Magic Happen”</strong> sign and glowing red neon <strong>OPEN</strong> window, you’ll find walls lined with syrups, seasonal garlands, handmade treats, and baristas who remember your order.
+          </p>
+
+          <!-- Authentic Window Details Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl border flex items-start gap-3.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+              <i data-lucide="car" class="w-6 h-6 shrink-0 mt-0.5" style="color: var(--accent-crimson);"></i>
+              <div>
+                <h4 class="font-bold text-sm">Drive-Thru &amp; Walk-Up</h4>
+                <p class="text-xs opacity-80 mt-0.5">Pull right up to window #2493 or walk up to the sliding counter.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl border flex items-start gap-3.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+              <i data-lucide="credit-card" class="w-6 h-6 shrink-0 mt-0.5" style="color: var(--accent-evergreen);"></i>
+              <div>
+                <h4 class="font-bold text-sm">Tap, Swipe &amp; Punch Cards</h4>
+                <p class="text-xs opacity-80 mt-0.5">Accepts Visa, Mastercard, Discover, Apple Pay &amp; B &amp; D Punch Cards.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Digital B & D Punch Card & Official Hoodies Spotlight -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-up">
+        <!-- Interactive 10-Stamp B & D Punch Card (7 Cols) -->
+        <div class="lg:col-span-7 border-beam-card shadow-2xl">
+          <div class="border-beam-inner p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em]" style="color: var(--accent-crimson);">Interactive Local Tradition</span>
+                <h3 class="font-serif font-extrabold text-2xl sm:text-3xl mt-1">B &amp; D Espresso Punch Card</h3>
+                <p class="text-xs sm:text-sm opacity-80 mt-1">Tap the circles below to stamp your virtual B &amp; D punch card—pick up a physical card at the window!</p>
+              </div>
+              <div class="w-11 h-11 rotate-45 border-2 border-[#161616] dark:border-[#F5EFE6] flex items-center justify-center shrink-0">
+                <span class="-rotate-45 font-serif font-extrabold text-xs">B&amp;D</span>
+              </div>
+            </div>
+
+            <!-- 10 Interactive Punch Slots -->
+            <div id="punchGrid" class="grid grid-cols-5 gap-3 sm:gap-4 py-2">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border-subtle);">
+              <div id="punchStatusText" class="text-xs sm:text-sm font-bold" style="color: var(--accent-evergreen);">
+                3 / 10 Punches — Tap any circle to stamp!
+              </div>
+              <button id="stampNextBtn" class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-white transition-transform active:scale-95" style="background-color: var(--accent-crimson);">
+                Stamp Next Coffee ☕
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official B & D Apparel / Hoodie Card (5 Cols using Screenshot 2026-12-10 222431.jpg) -->
+        <div class="lg:col-span-5 tilt-card relative rounded-3xl overflow-hidden border shadow-xl grid grid-cols-12" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <div class="tilt-glare"></div>
+          <div class="col-span-5 relative min-h-[220px] bg-[#100E0D]">
+            <img
+              src="Screenshot 2026-12-10 222431.jpg"
+              alt="Official B & D Espresso Ketchikan Alaska Making Magic Happen black zip-up hoodie"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div class="col-span-7 p-6 flex flex-col justify-between">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-white" style="background-color: var(--accent-caramel);">
+                Ask at the Window
+              </span>
+              <h3 class="font-serif font-extrabold text-xl sm:text-2xl mt-2">Official B &amp; D Hoodies</h3>
+              <p class="text-xs sm:text-sm opacity-80 mt-2 leading-relaxed">
+                Rep Ketchikan’s favorite espresso stand with our signature <strong>“B &amp; D • Ketchikan, Alaska • Making Magic Happen”</strong> zip-up hoodies—available right at the drive-thru window!
+              </p>
+            </div>
+            <button onclick="addCustomItem('Ask About B & D Zip-Up Hoodie Sizes', 'Window Merch')" class="mt-4 self-start px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider border-2 transition-colors hover:bg-black/5 dark:hover:bg-white/5" style="border-color: var(--text-primary);">
+              + Remind Me at Window
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KETCHIKAN COMMUNITY & 4.9★ REVIEWS MARQUEE -->
+    <section class="py-16 border-t overflow-hidden" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em]" style="color: var(--accent-crimson);">4.9 ★ Across 80+ Local Reviews</span>
+          <h2 class="font-serif font-extrabold text-3xl sm:text-4xl mt-1">Loved Across Ketchikan</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="https://www.instagram.com/bdespresso/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-2 hover:scale-105 transition-transform" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <i data-lucide="instagram" class="w-4 h-4" style="color: var(--accent-crimson);"></i>
+            <span>@bdespresso</span>
+          </a>
+          <a href="https://www.facebook.com/p/BD-Espresso-100057588723665/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-2 hover:scale-105 transition-transform" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <i data-lucide="facebook" class="w-4 h-4 text-blue-600"></i>
+            <span>Facebook</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dual-Direction Marquee of Authentic Customer Sentiment -->
+      <div class="marquee-wrapper space-y-5">
+        <div class="animate-marquee-left flex gap-5">
+          <!-- Cards -->
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Hands down the best drive-thru coffee shack in Ketchikan. Open at 5 AM sharp, super fast window service, and their prices can’t be beat.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Ketchikan Morning Commuter • Google Review</div>
+          </div>
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“The homemade pumpkin whoopie pies and frosted molasses cookies are unreal! Always greeted with a genuine smile at the window.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Local Regular • 4.9★ Rated</div>
+          </div>
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Been coming to B &amp; D since the 90s. Great prices, great service, and adding eggnog to a holiday mocha is pure Ketchikan magic.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Ketchikan Local • Est. 1993 Fan</div>
+          </div>
+          <!-- Duplicate set for continuous loop -->
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Hands down the best drive-thru coffee shack in Ketchikan. Open at 5 AM sharp, super fast window service, and their prices can’t be beat.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Ketchikan Morning Commuter • Google Review</div>
+          </div>
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“The homemade pumpkin whoopie pies and frosted molasses cookies are unreal! Always greeted with a genuine smile at the window.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Local Regular • 4.9★ Rated</div>
+          </div>
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Been coming to B &amp; D since the 90s. Great prices, great service, and adding eggnog to a holiday mocha is pure Ketchikan magic.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Ketchikan Local • Est. 1993 Fan</div>
+          </div>
+        </div>
+
+        <!-- Opposing Right-Scrolling Marquee Row -->
+        <div class="animate-marquee-right flex gap-5">
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Love pulling up to 2493 Marine Works Way on rainy mornings. Friendly faces, consistent shots, and unbeatable value.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Ketchikan Harbor Crew • Google Review</div>
+          </div>
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Snickerdoodle latte with eggnog + a berry streusel bar is my weekend ritual. True local gem since 1993!”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Ketchikan Resident • 4.9★ Rated</div>
+          </div>
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Fastest drive-thru line in town, Apple Pay works right at the window, and the baristas always brighten your morning.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Daily Regular • Google Review</div>
+          </div>
+          <!-- Duplicate set -->
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Love pulling up to 2493 Marine Works Way on rainy mornings. Friendly faces, consistent shots, and unbeatable value.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Ketchikan Harbor Crew • Google Review</div>
+          </div>
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Snickerdoodle latte with eggnog + a berry streusel bar is my weekend ritual. True local gem since 1993!”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Ketchikan Resident • 4.9★ Rated</div>
+          </div>
+          <div class="w-80 sm:w-96 shrink-0 p-6 rounded-3xl border shadow-sm" style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+            <p class="text-sm leading-relaxed font-medium">“Fastest drive-thru line in town, Apple Pay works right at the window, and the baristas always brighten your morning.”</p>
+            <div class="mt-4 text-xs font-bold opacity-65">— Daily Regular • Google Review</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 6: HIGH-CONTRAST KETCHIKAN DRIVE-THRU LOCATOR & FOOTER -->
+  <footer id="find-us" class="bg-[#100E0D] text-[#F5EFE6] pt-20 pb-10 border-t border-white/10 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        
+        <!-- Left 6 Columns: Location, Hours, Phone & Payments -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-3">
+            <div class="w-9 h-9 bg-[#F7F3EB] rotate-45 flex items-center justify-center">
+              <span class="-rotate-45 font-serif font-extrabold text-xs text-[#161616]">B&amp;D</span>
+            </div>
+            <span class="font-display uppercase tracking-[0.22em] text-xs text-[#D97736]">Making Magic Happen • Est. 1993</span>
+          </div>
+
+          <h2 class="font-serif font-extrabold text-4xl sm:text-5xl leading-tight">
+            Swing Through the Drive-Thru Today.
+          </h2>
+
+          <div class="space-y-3 text-sm sm:text-base text-[#F5EFE6]/85">
+            <p class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-[#FF3B45] shrink-0 mt-1"></i>
+              <span><strong>2493 Marine Works Way / 2737 3rd Ave</strong><br />Ketchikan, AK 99901</span>
+            </p>
+            <p class="flex items-center gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-[#2E8B57] shrink-0"></i>
+              <a href="tel:9072479040" class="hover:text-white underline decoration-[#FF3B45]">(907) 247-9040</a>
+            </p>
+            <p class="flex items-start gap-3">
+              <i data-lucide="clock" class="w-5 h-5 text-[#D97736] shrink-0 mt-1"></i>
+              <span>
+                <strong>Mon – Fri:</strong> 5:00 AM – 6:00 PM<br />
+                <strong>Sat – Sun:</strong> 6:00 AM – 6:00 PM
+              </span>
+            </p>
+          </div>
+
+          <!-- Accepted Payments (Verified from Shop Window Stickers) -->
+          <div class="pt-2">
+            <div class="text-[11px] font-display uppercase tracking-widest text-white/50 mb-2">Accepted at the Sliding Window</div>
+            <div class="flex flex-wrap gap-2 text-xs font-bold">
+              <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">VISA</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">Mastercard</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">DISCOVER</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">Apple Pay</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#2E8B57]/30 border border-[#2E8B57]/50 text-emerald-300">B &amp; D Punch Cards</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 6 Columns: Interactive Ketchikan Map Card -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
+          <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl h-72 sm:h-80 relative bg-[#1B1715]">
+            <iframe
+              title="B & D Espresso Ketchikan Alaska Map"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-131.688%2C55.348%2C-131.668%2C55.358&amp;layer=mapnik&amp;marker=55.3532%2C-131.6782"
+              class="w-full h-full border-0 grayscale contrast-125 opacity-90"
+              loading="lazy"
+            ></iframe>
+            <div class="absolute bottom-4 inset-x-4 p-4 rounded-2xl bg-[#100E0D]/95 backdrop-blur-md border border-white/15 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm">B &amp; D Espresso • Shack #2493</div>
+                <div class="text-xs text-white/70">Drive-Thru &amp; Walk-Up Window • Ketchikan, AK</div>
+              </div>
+              <a
+                href="https://maps.app.goo.gl/TFE4djG2dir6pAUq5"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-xl bg-[#FF3B45] hover:bg-[#C8232C] text-white text-xs font-bold uppercase tracking-wider transition-colors"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Oversized Architectural Wordmark -->
+      <div class="pt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <div class="font-serif font-extrabold text-2xl sm:text-4xl tracking-tight text-white/90">
+          B &amp; D ESPRESSO <span class="text-[#FF3B45]">•</span> KETCHIKAN
+        </div>
+        <div class="text-center sm:text-right">
+          © <span id="yearSpan"></span> B &amp; D Espresso • Est. 1993 • Great Prices • Great Service
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER DRIVE-THRU WINDOW ORDER NOTE DRAWER -->
+  <div id="orderDrawerBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside
+    id="orderDrawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md z-50 transform translate-x-full transition-transform duration-300 border-l shadow-2xl flex flex-col"
+    style="background-color: var(--bg-primary); border-color: var(--border-subtle);"
+    aria-label="Drive-Thru Order Note"
+  >
+    <div class="p-6 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--accent-crimson);">Ready for Window #2493</span>
+        <h3 class="font-serif font-extrabold text-2xl">Drive-Thru Order Note</h3>
+      </div>
+      <button id="closeOrderDrawerBtn" class="p-2 rounded-xl border hover:opacity-75" style="border-color: var(--border-subtle);" aria-label="Close Order Drawer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="orderListContainer" class="flex-1 overflow-y-auto p-6 space-y-3">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="p-6 border-t space-y-3" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+      <p class="text-xs opacity-75">
+        Show this list at the B &amp; D drive-thru window or copy it to your phone notes. (Drive-Thru &amp; Walk-Up Only — No Delivery).
+      </p>
+      <div class="flex gap-2.5">
+        <button id="copyOrderBtn" class="flex-1 py-3.5 px-4 rounded-xl text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg" style="background-color: var(--accent-evergreen);">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span id="copyBtnText">Copy Order Note</span>
+        </button>
+        <button id="clearOrderBtn" class="py-3.5 px-4 rounded-xl border font-bold text-xs uppercase tracking-wider" style="border-color: var(--border-subtle);">
+          Clear
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- NON-INTRUSIVE TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-[#161616] text-[#F5EFE6] border border-white/15 shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    <span class="w-2 h-2 rounded-full bg-[#2E8B57]"></span>
+    <span id="toastMessage">Added to your Drive-Thru Window Note!</span>
+  </div>
+
+  <script>
+    // 1. VERIFIED MENU DATA (100% sourced from B & D Espresso photos)
+    const menuItems = [
+      { id: 1, name: "Candy Cane Mocha", cat: "espresso", tag: "Holiday Favorite", desc: "Rich espresso & chocolate swirled with cool peppermint and whipped cream." },
+      { id: 2, name: "Snickerdoodle", cat: "espresso", tag: "Customer Favorite", desc: "Warm cinnamon-sugar cookie espresso creation—incredible hot, iced, or with eggnog." },
+      { id: 3, name: "Peppermint Patty", cat: "espresso", tag: "Holiday Special", desc: "Dark chocolate & crisp mint espresso drink inspired by the classic treat." },
+      { id: 4, name: "Pumpkin Spice Latte", cat: "espresso", tag: "Seasonal Classic", desc: "Velvety steamed milk, bold espresso, and autumn pumpkin spice." },
+      { id: 5, name: "Kissed Under the Mistletoe", cat: "espresso", tag: "House Special", desc: "Festive white-chocolate & holiday berry/mint signature espresso blend." },
+      { id: 6, name: "Ferrero Rocher", cat: "espresso", tag: "Signature Mocha", desc: "Roasted hazelnut, chocolate drizzle, and espresso topped with whipped cream." },
+      { id: 7, name: "Iced Chocolate-Drizzled Whipped Mocha", cat: "espresso", tag: "Window Icon", desc: "Chilled espresso & chocolate crowned with towering whipped cream, chocolate drizzle, and our green straw." },
+      { id: 8, name: "Eggnog Frappe", cat: "chai-frappe", tag: "Holiday Blend", desc: "Creamy blended holiday eggnog frappe—or add eggnog to ANY drink on the board!" },
+      { id: 9, name: "Spiced Apple Chai", cat: "chai-frappe", tag: "Cozy Chai", desc: "Orchard spiced apple infused into aromatic black tea chai." },
+      { id: 10, name: "Gingerbread Chai", cat: "chai-frappe", tag: "Holiday Chai", desc: "Warm molasses, ginger, and clove spices blended with creamy chai." },
+      { id: 11, name: "Pumpkin Pie Chai", cat: "chai-frappe", tag: "Autumn Chai", desc: "Spiced pumpkin pie richness paired with smooth chai tea." },
+      { id: 12, name: "Fog Nog", cat: "chai-frappe", tag: "B & D Original", desc: "Our cozy holiday twist on a London Fog—Earl Grey, vanilla, and steamed eggnog." },
+      { id: 13, name: "Cranberry Orange Crush", cat: "chai-frappe", tag: "Fruity Refresher", desc: "Bright, zesty cranberry & citrus iced refresher served with our signature green straw." },
+      { id: 14, name: "Homemade Pumpkin Whoopie Pie", cat: "bakery", tag: "Baked In-House", desc: "Soft spiced pumpkin cookies filled with thick homemade vanilla cream." },
+      { id: 15, name: "Frosted Molasses Gingerbread Cookie", cat: "bakery", tag: "Baked In-House", desc: "Chewy sugar-rimmed molasses spice cookie topped with sweet vanilla icing." },
+      { id: 16, name: "Berry Streusel Crumb Bar & $1.50 Beans", cat: "bakery", tag: "Counter Treats", desc: "Homemade berry oat crumb bar with icing drizzle—plus $1.50 Chocolate-Covered Coffee Beans!" }
+    ];
+
+    let activeCategory = "all";
+    let selectedSize = "16oz";
+    let selectedPrep = "Hot";
+    let eggnogGlobal = false;
+    let orderNote = [];
+
+    // 2. RENDER MENU ITEMS
+    const menuContainer = document.getElementById("menuItemsContainer");
+
+    function renderMenu() {
+      const filtered = activeCategory === "all"
+        ? menuItems
+        : menuItems.filter(item => item.cat === activeCategory);
+
+      menuContainer.innerHTML = filtered.map((item) => {
+        const isDrink = item.cat !== "bakery";
+        const eggnogBadge = (isDrink && eggnogGlobal)
+          ? `<span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-[#1B5E3A] text-white">+ Eggnog Added</span>`
+          : "";
+        const prepLabel = isDrink ? `${selectedSize} ${selectedPrep}${eggnogGlobal ? ' + Eggnog' : ''}` : 'Fresh Counter Item';
+
+        return `
+          <div class="group p-4 sm:p-5 rounded-2xl border transition-all duration-200 hover:shadow-md flex items-center justify-between gap-4"
+               style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-serif font-bold text-lg sm:text-xl">${item.name}</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border" style="border-color: var(--border-subtle); color: var(--accent-caramel);">
+                  ${item.tag}
+                </span>
+                ${eggnogBadge}
+              </div>
+              <p class="text-xs sm:text-sm opacity-80 leading-relaxed">${item.desc}</p>
+            </div>
+            <button
+              onclick="addCustomItem('${item.name.replace(/'/g, "\\'")}', '${prepLabel}')"
+              class="shrink-0 px-3.5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white transition-transform hover:scale-105 active:scale-95 flex items-center gap-1.5"
+              style="background-color: var(--accent-crimson);"
+              aria-label="Add ${item.name} to Drive-Thru Window Note"
+            >
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Add</span>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Category Tab Switching
+    document.querySelectorAll(".menu-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".menu-tab").forEach(b => {
+          b.classList.remove("bg-[#C8232C]", "text-white", "shadow");
+          b.classList.add("opacity-80");
+        });
+        btn.classList.add("bg-[#C8232C]", "text-white", "shadow");
+        btn.classList.remove("opacity-80");
+        activeCategory = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    // Prep Style Pills
+    document.querySelectorAll(".prep-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".prep-pill").forEach(p => {
+          p.className = "prep-pill px-3 py-1.5 rounded-lg font-bold border transition-all opacity-75 hover:opacity-100";
+          p.style.borderColor = "var(--border-subtle)";
+        });
+        pill.className = "prep-pill px-3 py-1.5 rounded-lg font-bold border transition-all bg-[#161616] text-white dark:bg-[#F5EFE6] dark:text-[#161616]";
+        selectedPrep = pill.dataset.prep;
+        renderMenu();
+      });
+    });
+
+    // Cup Size Pills
+    document.querySelectorAll(".size-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".size-pill").forEach(p => {
+          p.className = "size-pill px-3 py-1 rounded-lg font-bold border transition-all opacity-75 hover:opacity-100";
+          p.style.borderColor = "var(--border-subtle)";
+        });
+        pill.className = "size-pill px-3 py-1 rounded-lg font-bold border transition-all bg-[#C8232C] text-white border-transparent";
+        selectedSize = pill.dataset.size;
+        renderMenu();
+      });
+    });
+
+    // Global Eggnog Toggle
+    document.getElementById("eggnogGlobalToggle").addEventListener("change", e => {
+      eggnogGlobal = e.target.checked;
+      renderMenu();
+      showToast(eggnogGlobal ? "Eggnog added to all menu drinks!" : "Eggnog preview toggled off.");
+    });
+
+    // 3. DRIVE-THRU ORDER NOTE BUILDER
+    function addCustomItem(name, prep) {
+      orderNote.push({ id: Date.now() + Math.random(), name, prep });
+      updateOrderUI();
+      showToast(`Added "${name}" to your Window Note!`);
+    }
+
+    function removeOrderItem(id) {
+      orderNote = orderNote.filter(item => item.id !== id);
+      updateOrderUI();
+    }
+
+    function updateOrderUI() {
+      document.getElementById("orderBadgeCount").textContent = orderNote.length;
+      const container = document.getElementById("orderListContainer");
+
+      if (orderNote.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-2 opacity-70">
+            <p class="font-serif font-bold text-lg">Your Window Note is Empty</p>
+            <p class="text-xs">Tap "+ Add" next to any espresso, chai, or homemade treat to build your order for the drive-thru window.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = orderNote.map(item => `
+        <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+          <div>
+            <div class="font-bold text-sm">${item.name}</div>
+            <div class="text-xs opacity-75">${item.prep}</div>
+          </div>
+          <button onclick="removeOrderItem(${item.id})" class="p-1.5 rounded-lg hover:bg-red-500/15 text-[#C8232C]" aria-label="Remove item">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join("");
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Drawer Controls
+    const drawer = document.getElementById("orderDrawer");
+    const backdrop = document.getElementById("orderDrawerBackdrop");
+
+    function openDrawer() {
+      backdrop.classList.remove("hidden");
+      requestAnimationFrame(() => drawer.classList.remove("translate-x-full"));
+    }
+    function closeDrawer() {
+      drawer.classList.add("translate-x-full");
+      setTimeout(() => backdrop.classList.add("hidden"), 300);
+    }
+
+    document.getElementById("openOrderDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeOrderDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.getElementById("clearOrderBtn").addEventListener("click", () => {
+      orderNote = [];
+      updateOrderUI();
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", () => {
+      if (orderNote.length === 0) return;
+      const text = "B & D Espresso Drive-Thru Order:\n" + orderNote.map((it, i) => `${i + 1}. ${it.name} (${it.prep})`).join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      document.getElementById("copyBtnText").textContent = "Copied to Clipboard!";
+      setTimeout(() => {
+        document.getElementById("copyBtnText").textContent = "Copy Order Note for Drive-Thru";
+      }, 2000);
+    });
+
+    // 3B. INTERACTIVE DIGITAL B & D PUNCH CARD LOGIC
+    let punchedSlots = [true, true, true, false, false, false, false, false, false, false];
+
+    function renderPunchCard() {
+      const grid = document.getElementById("punchGrid");
+      const statusText = document.getElementById("punchStatusText");
+      if (!grid) return;
+
+      const count = punchedSlots.filter(Boolean).length;
+      grid.innerHTML = punchedSlots.map((stamped, idx) => {
+        const isTenth = idx === 9;
+        return `
+          <button
+            onclick="togglePunch(${idx})"
+            aria-label="Punch slot ${idx + 1}"
+            class="aspect-square rounded-2xl border-2 flex flex-col items-center justify-center transition-all hover:scale-105 active:scale-95 ${stamped ? 'punch-stamped text-white shadow-md' : 'opacity-75 hover:opacity-100'}"
+            style="border-color: ${stamped ? 'transparent' : 'var(--border-subtle)'}; background-color: ${stamped ? (isTenth ? 'var(--accent-crimson)' : 'var(--accent-evergreen)') : 'var(--bg-primary)'};"
+          >
+            <span class="font-display font-bold text-sm sm:text-base">${stamped ? (isTenth ? 'FREE!' : 'B&D') : (idx + 1)}</span>
+            <span class="text-[9px] uppercase tracking-wider opacity-80">${stamped ? '★' : (isTenth ? 'Reward' : 'Cup')}</span>
+          </button>
+        `;
+      }).join("");
+
+      if (count === 10) {
+        statusText.textContent = "🎉 10 / 10 Punches! Ask about our official B & D Punch Cards at the window!";
+        statusText.style.color = "var(--accent-crimson)";
+      } else {
+        statusText.textContent = `${count} / 10 Punches — Tap any circle to stamp!`;
+        statusText.style.color = "var(--accent-evergreen)";
+      }
+    }
+
+    window.togglePunch = function(idx) {
+      punchedSlots[idx] = !punchedSlots[idx];
+      renderPunchCard();
+      if (punchedSlots.filter(Boolean).length === 10) {
+        showToast("🎉 Full Punch Card! Pick up a real card at 2493 Marine Works Way!");
+      }
+    };
+
+    document.getElementById("stampNextBtn")?.addEventListener("click", () => {
+      const nextIdx = punchedSlots.indexOf(false);
+      if (nextIdx !== -1) {
+        punchedSlots[nextIdx] = true;
+        renderPunchCard();
+        if (nextIdx === 9) {
+          showToast("🎉 Full Punch Card! Pick up a real card at 2493 Marine Works Way!");
+        }
+      } else {
+        punchedSlots = punchedSlots.map(() => false);
+        renderPunchCard();
+      }
+    });
+
+    // 4. LIVE KETCHIKAN ALASKA TIME & OPERATING STATUS CHECKER
+    function updateKetchikanStatus() {
+      try {
+        const now = new Date();
+        const ketchikanParts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Anchorage",
+          weekday: "short",
+          hour: "numeric",
+          minute: "numeric",
+          hour12: false
+        }).formatToParts(now);
+
+        const clockFormatted = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Anchorage",
+          weekday: "short",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true
+        }).format(now);
+        const clockEl = document.getElementById("ketchikanClockText");
+        if (clockEl) clockEl.textContent = `${clockFormatted} AKST`;
+
+        const weekday = ketchikanParts.find(p => p.type === "weekday").value;
+        const hour = parseInt(ketchikanParts.find(p => p.type === "hour").value, 10);
+        const isWeekend = weekday === "Sat" || weekday === "Sun";
+        const openHour = isWeekend ? 6 : 5;
+        const closeHour = 18; // 6:00 PM
+
+        const isOpen = hour >= openHour && hour < closeHour;
+        const statusText = document.getElementById("statusText");
+        const statusDot = document.getElementById("statusDot");
+
+        if (isOpen) {
+          statusText.textContent = "OPEN NOW • DRIVE-THRU";
+          statusText.style.color = "#FF3B45";
+          statusDot.style.backgroundColor = "#2E8B57";
+        } else {
+          statusText.textContent = `OPENS ${openHour}:00 AM AKST`;
+          statusText.style.color = "#D97736";
+          statusDot.style.backgroundColor = "#D97736";
+        }
+      } catch (e) {
+        // Fallback if timezone API unavailable
+      }
+    }
+
+    // Mobile Header Menu Toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNavPanel = document.getElementById("mobileNavPanel");
+    if (mobileMenuBtn && mobileNavPanel) {
+      mobileMenuBtn.addEventListener("click", () => {
+        const isHidden = mobileNavPanel.classList.toggle("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+        document.getElementById("mobileMenuIconOpen").classList.toggle("hidden", !isHidden);
+        document.getElementById("mobileMenuIconClose").classList.toggle("hidden", isHidden);
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+          mobileNavPanel.classList.add("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", "false");
+          document.getElementById("mobileMenuIconOpen").classList.remove("hidden");
+          document.getElementById("mobileMenuIconClose").classList.add("hidden");
+        });
+      });
+    }
+
+    // 5. DUAL THEME SWITCHER (KETCHIKAN MORNING CREAM <-> 5AM DAWN NEON)
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      const isDark = document.documentElement.classList.contains("dark");
+      showToast(isDark ? "5:00 AM Alaskan Dawn & Neon Mode" : "Ketchikan Morning Cream Mode");
+    });
+
+    // 6. ACETERNITY-STYLE 3D TILT & GLARE PHYSICS
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      const glare = card.querySelector(".tilt-glare");
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -8;
+        const rotateY = ((x / rect.width) - 0.5) * 8;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+        if (glare) {
+          glare.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(255,255,255,0.22), transparent 65%)`;
+        }
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+      });
+    });
+
+    // 7. AMBIENT WARM STEAM / KETCHIKAN MORNING MIST CANVAS
+    const canvas = document.getElementById("steamCanvas");
+    const ctx = canvas.getContext("2d");
+    let width, height;
+    const puffs = Array.from({ length: 18 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 45 + Math.random() * 90,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -0.18 - Math.random() * 0.25,
+      alpha: 0.02 + Math.random() * 0.03
+    }));
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function animateSteam() {
+      ctx.clearRect(0, 0, width, height);
+      const isDark = document.documentElement.classList.contains("dark");
+      puffs.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y + p.r < 0) {
+          p.y = height + p.r;
+          p.x = Math.random() * width;
+        }
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        const color = isDark ? `rgba(217, 119, 54, ${p.alpha})` : `rgba(168, 83, 30, ${p.alpha})`;
+        grad.addColorStop(0, color);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(animateSteam);
+    }
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 2600);
+    }
+
+    // 8. INITIALIZE GSAP ENTRANCE, SCROLLTRIGGER, MAGNETIC BUTTONS & ICONS
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+      if (window.lucide) lucide.createIcons();
+      renderMenu();
+      renderPunchCard();
+      updateOrderUI();
+      updateKetchikanStatus();
+      setInterval(updateKetchikanStatus, 30000);
+
+      // Scroll Progress Bar & Cursor Aura
+      const progressBar = document.getElementById("scrollProgressBar");
+      const cursorAura = document.getElementById("cursorAura");
+
+      window.addEventListener("scroll", () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? window.scrollY / docHeight : 0;
+        if (progressBar) progressBar.style.transform = `scaleX(${progress})`;
+      }, { passive: true });
+
+      window.addEventListener("mousemove", e => {
+        if (cursorAura) {
+          cursorAura.style.left = `${e.clientX}px`;
+          cursorAura.style.top = `${e.clientY}px`;
+        }
+      }, { passive: true });
+
+      // Magnetic Button Spring Physics
+      document.querySelectorAll(".magnetic-target").forEach(btn => {
+        btn.addEventListener("mousemove", e => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+          btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        });
+        btn.addEventListener("mouseleave", () => {
+          btn.style.transform = "translate3d(0, 0, 0)";
+        });
+      });
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        animateSteam();
+        if (window.gsap) {
+          gsap.from(".hero-reveal", {
+            y: 26,
+            opacity: 0,
+            duration: 0.85,
+            stagger: 0.12,
+            ease: "power3.out"
+          });
+
+          if (window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.utils.toArray(".reveal-up").forEach(el => {
+              gsap.from(el, {
+                y: 36,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 86%",
+                  once: true
+                }
+              });
+            });
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
